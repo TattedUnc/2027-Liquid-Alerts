@@ -133,38 +133,8 @@
   };
 
   const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  // Sound files are loaded from the repository's /sounds/ folder.
-  // Keep these filenames exactly as listed; replace the audio files, not the names.
-  const soundFiles = {
-    'Twitch:follow': 'twitch-follow.mp3',
-    'Kick:follow': 'kick-follow.mp3',
-    'YouTube:subscription': 'youtube-sub.mp3',
-    'TikTok:follow': 'tiktok-follow.mp3',
-    'Twitch:subscription': 'twitch-sub.mp3',
-    'Kick:subscription': 'kick-sub.mp3',
-    'TikTok:subscription': 'tiktok-sub.mp3',
-    'YouTube:membership': 'youtube-member.mp3',
-    'Twitch:raid': 'twitch-raid.mp3',
-    'Kick:raid': 'kick-raid.mp3',
-    'YouTube:raid': 'youtube-raid.mp3',
-    'Twitch:gift': 'twitch-gift-subs.mp3',
-    'Kick:gift': 'kick-gift-subs.mp3',
-    'YouTube:superchat': 'youtube-super-chat.mp3',
-    'TikTok:tiktokgift': 'tiktok-gift.mp3'
-  };
-
-  function playAlertSound(data, platform){
-    const eventType = String(data.event || 'follow').toLowerCase();
-    const file = soundFiles[platform + ':' + eventType];
-    if (!file) return;
-    const audio = new Audio(new URL('sounds/' + file, document.baseURI).href);
-    audio.volume = 1;
-    audio.play().catch(err => console.warn('Alert sound could not play:', file, err));
-  }
-
   function trigger(data={}){
     const platform=data.platform||'Twitch';
-    playAlertSound(data, platform);
     const username=data.username||'ExampleUser';
     const eventLabel=data.eventLabel|| (platform==='YouTube'?'NEW SUBSCRIBER':'NEW FOLLOWER');
     const message=data.message|| (platform==='YouTube'?'just subscribed':'just followed');
