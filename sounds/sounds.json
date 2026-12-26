@@ -1,0 +1,10 @@
+{
+  "sounds": {
+    "follow": "sounds/follow.mp3",
+    "subscription": "sounds/subscription.mp3",
+    "raid": "sounds/raid.mp3",
+    "gift": "sounds/gift.mp3",
+    "superchat": "sounds/superchat.mp3",
+    "tiktokgift": "sounds/tiktokgift.mp3"
+  }
+}

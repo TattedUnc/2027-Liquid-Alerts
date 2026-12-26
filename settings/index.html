@@ -1,76 +1,38 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2027 Liquid Glass Alerts — Settings</title>
-<style>
-:root{color-scheme:dark;--amber:#e9a84d;--panel:rgba(30,32,37,.78);--line:rgba(255,255,255,.14);--muted:#aeb1b8}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 50% -10%,rgba(233,168,77,.15),transparent 65%),#111318;color:#f7f7f8;font:15px Inter,system-ui,sans-serif}
-main{max-width:900px;margin:0 auto;padding:44px 22px 70px}.eyebrow{color:#efbd7b;letter-spacing:.18em;font-size:11px;font-weight:800;text-transform:uppercase}
-h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;margin:10px 0}p{color:var(--muted);line-height:1.6}
-.panel{margin-top:24px;padding:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(140deg,rgba(255,255,255,.07),rgba(255,255,255,.025));box-shadow:0 20px 60px #0005;backdrop-filter:blur(24px)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:650px){.grid{grid-template-columns:1fr}}
-label{display:block;font-weight:650;margin-bottom:8px}input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#171a20;color:white;font:inherit}
-small{display:block;color:var(--muted);margin-top:7px;line-height:1.45}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-button{border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(135deg,#ffd18a,#c47b2b);color:#1b1711;font-weight:800;font-size:14px;cursor:pointer}
-button.secondary{background:#292d35;color:#fff;border:1px solid var(--line)}
-#url{margin-top:18px;min-height:90px;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;border:1px solid var(--line);border-radius:14px;background:#0c0e12;color:#dce5f4}
-.note{font-size:13px}.steps{padding-left:20px;color:#d6d8dd;line-height:1.8}.tag{display:inline-block;border:1px solid #8c693e;color:#f3c98f;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:750}
-</style>
-</head>
-<body>
-<main>
-<div class="eyebrow">2027 · STREAM TOGETHER</div>
-<h1>Liquid Glass Alerts</h1>
-<p>Configure your hosted OBS alert overlay. The visual design stays consistent across Twitch, Kick, YouTube and TikTok.</p>
-<div class="panel">
-<span class="tag">OVERLAY SETTINGS</span>
-<h2>Connection & layout</h2>
-<div class="grid">
-<div><label for="host">Streamer.bot WebSocket host</label><input id="host" value="127.0.0.1"><small>For OBS running on the same PC as Streamer.bot, leave this as 127.0.0.1.</small></div>
-<div><label for="port">WebSocket port</label><input id="port" type="number" min="1" max="65535" value="8080"></div>
-<div><label for="width">Alert width (pixels)</label><input id="width" type="number" min="320" max="1000" value="540"></div>
-<div><label for="top">Top offset (pixels)</label><input id="top" type="number" min="0" max="500" value="72"></div>
-<div><label for="duration">Alert duration (milliseconds)</label><input id="duration" type="number" min="1500" max="20000" value="5200"></div>
-</div>
-<div class="actions"><button id="generate">Generate OBS URL</button><button class="secondary" id="copy" disabled>Copy OBS URL</button></div>
-<div id="url">Your OBS URL will appear here.</div>
-<p class="note">This settings page creates a URL containing your choices. It does not store passwords or API keys.</p>
-</div>
-<div class="panel">
-<h2>Publish this project</h2>
-<ol class="steps">
-<li>Create a new public GitHub repository named <b>2027-liquid-glass-alerts</b>.</li>
-<li>Upload <b>overlay.html</b> and the <b>settings</b> folder from this project.</li>
-<li>In GitHub, open <b>Settings → Pages</b>.</li>
-<li>Under Build and deployment, choose <b>Deploy from a branch</b>, branch <b>main</b>, folder <b>/(root)</b>, then Save.</li>
-<li>After GitHub Pages publishes, open the site's <b>/settings/</b> page and generate your OBS URL.</li>
-<li>Add that URL as an OBS Browser Source at 1920 × 1080.</li>
-</ol>
-<p class="note">The hosted page still connects to Streamer.bot on your streaming PC through the OBS browser's local WebSocket connection. Streamer.bot must be running, and its WebSocket server must be enabled.</p>
-</div>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-let generated='';
-$('generate').addEventListener('click',()=>{
-  const host=$('host').value.trim()||'127.0.0.1';
-  const port=Math.max(1,Math.min(65535,Number($('port').value)||8080));
-  const width=Math.max(320,Math.min(1000,Number($('width').value)||540));
-  const top=Math.max(0,Math.min(500,Number($('top').value)||72));
-  const duration=Math.max(1500,Math.min(20000,Number($('duration').value)||5200));
-  const base=new URL('../overlay.html',location.href);
-  base.search=new URLSearchParams({host,port,width,top,duration}).toString();
-  generated=base.toString();
-  $('url').textContent=generated;
-  $('copy').disabled=false;
-});
-$('copy').addEventListener('click',async()=>{
-  if(!generated)return;
-  try{await navigator.clipboard.writeText(generated);$('copy').textContent='Copied!';}
-  catch(e){$('url').textContent=generated+'\n\nSelect and copy this URL manually.';}
-});
-</script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid Glass · Sound Manager</title><style>
+:root{color-scheme:dark;--bg:#090b10;--panel:rgba(255,255,255,.075);--line:rgba(255,255,255,.13);--muted:#9ca6b5;--text:#f4f6fa;--accent:#d7b77a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#29303b 0,#10141c 42%,var(--bg) 78%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh;padding:38px 18px}
+main{max-width:920px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.2em;font-weight:700}.title{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em;margin:5px 0}.sub{color:var(--muted);margin:0}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:#d9e0e9;font-size:12px;background:#ffffff08}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;backdrop-filter:blur(20px);min-width:0}.card h2{font-size:16px;margin:0 0 4px}.desc{color:var(--muted);font-size:12px;margin:0 0 15px}.file{width:100%;font:inherit;color:var(--muted);font-size:12px}.filename{font-size:12px;color:#d8dee8;overflow-wrap:anywhere;min-height:19px;margin:10px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#ffffff0d;color:var(--text);border-radius:12px;padding:9px 13px;font:600 13px system-ui;cursor:pointer}.btn.primary{background:linear-gradient(135deg,#e8d2a4,#b99356);color:#17130d;border:0}.btn:disabled{opacity:.35;cursor:not-allowed}.notice{margin:18px 0 0;padding:15px 17px;border:1px solid #d7b77a55;border-radius:16px;background:#d7b77a0c;color:#d6dce5;font-size:13px}.footer{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.status{color:var(--muted);font-size:12px;margin-top:12px;min-height:18px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}</style></head>
+<body><main><div class="top"><div><div class="eyebrow">2027 · LIQUID GLASS</div><h1 class="title">Sound Manager</h1><p class="sub">Choose, preview, and assign your own alert sounds.</p></div><div class="pill">LOCAL DASHBOARD</div></div>
+<div class="grid" id="slots"></div>
+<div class="notice"><b>Saving:</b> GitHub Pages cannot save uploads directly. This manager previews your chosen audio and creates a <code>sounds.json</code> assignment file. Upload the selected audio files and that JSON into your repository's <code>sounds</code> folder. No extra service or software is needed.</div>
+<div class="footer"><button class="btn primary" id="save">Download sound assignments</button><button class="btn" id="reset">Reset selections</button></div><div class="status" id="status" aria-live="polite"></div>
+</main><script>
+const categories=[
+ ['follow','Follows','Twitch, Kick and TikTok follows · YouTube subscribers'],
+ ['subscription','Subscriptions','Twitch, Kick and TikTok subscriptions · YouTube memberships'],
+ ['raid','Raids','Twitch, Kick and YouTube raids'],
+ ['gift','Gifted subscriptions','Twitch and Kick gifted subscriptions'],
+ ['superchat','YouTube Super Chat','YouTube Super Chats'],
+ ['tiktokgift','TikTok gifts','TikTok gift alerts']];
+const assigned={},previews={},slots=document.getElementById('slots');
+for(const [key,name,desc] of categories){
+ const card=document.createElement('section');card.className='card';
+ card.innerHTML=`<h2>${name}</h2><p class="desc">${desc}</p><input class="file" type="file" accept="audio/*" aria-label="Choose ${name} sound"><div class="filename">No sound selected</div><div class="actions"><button class="btn preview" disabled>Preview</button><button class="btn clear" disabled>Clear</button></div>`;
+ const input=card.querySelector('input'),label=card.querySelector('.filename'),preview=card.querySelector('.preview'),clear=card.querySelector('.clear');
+ input.addEventListener('change',()=>{const file=input.files&&input.files[0];if(!file)return;assigned[key]=file.name;label.textContent='Selected: '+file.name;
+  if(previews[key]){URL.revokeObjectURL(previews[key].url);previews[key].audio.pause();}
+  const url=URL.createObjectURL(file),audio=new Audio(url);previews[key]={url,audio};preview.disabled=false;clear.disabled=false;
+  document.getElementById('status').textContent='Selected '+file.name+' for '+name+'. Upload this same file into the repository sounds folder.';});
+ preview.addEventListener('click',()=>{const p=previews[key];if(p){p.audio.currentTime=0;p.audio.play().catch(()=>{});}});
+ clear.addEventListener('click',()=>{delete assigned[key];input.value='';label.textContent='No sound selected';preview.disabled=true;clear.disabled=true;if(previews[key]){previews[key].audio.pause();URL.revokeObjectURL(previews[key].url);delete previews[key];}});
+ slots.appendChild(card);}
+document.getElementById('save').addEventListener('click',()=>{if(!Object.keys(assigned).length){document.getElementById('status').textContent='Choose at least one sound first.';return;}
+ const sounds={};for(const [key] of categories)sounds[key]=assigned[key]?'sounds/'+assigned[key]:'';
+ const blob=new Blob([JSON.stringify({sounds},null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sounds.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ document.getElementById('status').textContent='Downloaded sounds.json. Upload it and your selected audio files into the repository sounds folder.';});
+document.getElementById('reset').addEventListener('click',()=>location.reload());
+</script></body></html>
