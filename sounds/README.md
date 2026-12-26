@@ -1,1 +1,0 @@
-Use the Sound Manager at `/settings/` to select and preview custom-named audio files, then download `sounds.json`. Upload that JSON and the selected audio files into this folder in GitHub, commit, and refresh OBS.
