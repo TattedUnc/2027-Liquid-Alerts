@@ -17,13 +17,14 @@
   #stage{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding-top:72px;pointer-events:none}
   #stack{width:min(540px,92vw);display:flex;flex-direction:column;align-items:center;gap:10px}
   .alert{
+    --accent:#e9a84d;--accent-rgb:233,168,77;--accent2:#e9a84d;
     position:relative;width:100%;min-height:100px;padding:15px 19px 14px 15px;
     display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:14px;
     overflow:hidden;border-radius:27px;
     color:var(--text);
     background:
       radial-gradient(140% 180% at 0% 0%,rgba(255,255,255,.20),transparent 44%),
-      radial-gradient(100% 140% at 100% 100%,rgba(231,157,65,.18),transparent 48%),
+      radial-gradient(100% 140% at 100% 100%,rgba(var(--accent-rgb),.20),transparent 48%),
       linear-gradient(120deg,rgba(54,57,64,.80),rgba(23,25,30,.70));
     border:1px solid var(--stroke);
     box-shadow:0 18px 55px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(255,255,255,.05);
@@ -34,51 +35,39 @@
   }
   .alert:before{
     content:"";position:absolute;inset:-2px;pointer-events:none;border-radius:inherit;
-    background:linear-gradient(112deg,transparent 12%,rgba(255,255,255,.13) 28%,transparent 43%,rgba(239,174,91,.09) 75%,transparent 90%);
+    background:linear-gradient(112deg,transparent 12%,rgba(255,255,255,.13) 28%,transparent 43%,color-mix(in srgb,var(--accent) 15%,transparent) 75%,transparent 90%);
     opacity:.8;mix-blend-mode:screen;
   }
   .alert:after{
     content:"";position:absolute;left:78px;right:22px;bottom:0;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(240,177,94,.72),rgba(255,255,255,.20),transparent);
+    background:linear-gradient(90deg,transparent,var(--accent),rgba(255,255,255,.20),transparent);
   }
   .icon{
     width:54px;height:54px;border-radius:18px;display:grid;place-items:center;
-    color:#1c1710;background:linear-gradient(145deg,#ffd18a,#c47b2b);
+    color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 78%,white),var(--accent));
     box-shadow:0 7px 20px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.7);
     position:relative;z-index:1;
   }
   .icon img{width:34px;height:34px;display:block;object-fit:contain;border-radius:7px}
   .copy{min-width:0;position:relative;z-index:1}
-  .eyebrow{font-size:10px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:#f2bd78;margin-bottom:5px}
+  .eyebrow{font-size:10px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
   .name{font-size:22px;font-weight:720;line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.035em}
   .message{font-size:13px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .meta{align-self:start;position:relative;z-index:1;font-size:10px;letter-spacing:.04em;color:rgba(255,255,255,.55);padding-top:3px}
+  .meta{align-self:center;position:relative;z-index:1;font-size:10px;letter-spacing:.04em;color:rgba(255,255,255,.55);padding-top:3px;text-align:right}.amount{display:inline-block;padding:7px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 17%,transparent);color:#fff;font-size:12px;font-weight:800;letter-spacing:.01em;white-space:nowrap;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 18%,transparent)}
   .platform{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:10px;color:rgba(255,255,255,.58)}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 9px rgba(233,168,77,.7)}
-  .alert.raid{background:
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px color-mix(in srgb,var(--accent) 75%,transparent)}
+  .alert.platform-twitch{--accent:#a970ff;--accent-rgb:169,112,255;--accent2:#a970ff}
+  .alert.platform-kick{--accent:#a6ff00;--accent-rgb:166,255,0;--accent2:#a6ff00}
+  .alert.platform-youtube{--accent:#ff3434;--accent-rgb:255,52,52;--accent2:#ff3434}
+  .alert.platform-tiktok{--accent:#25e6d2;--accent-rgb:37,230,210;--accent2:#ff3d91}
+  .alert.platform-tiktok .eyebrow{background:linear-gradient(90deg,#25e6d2,#ff3d91);background-clip:text;-webkit-background-clip:text;color:transparent}
+  .alert.raid,.alert.gift,.alert.superchat,.alert.tiktokgift{
+    background:
       radial-gradient(140% 180% at 0% 0%,rgba(255,255,255,.22),transparent 44%),
-      radial-gradient(100% 140% at 100% 100%,rgba(238,177,92,.28),transparent 48%),
-      linear-gradient(120deg,rgba(58,51,42,.84),rgba(23,25,30,.74));
-    border-color:rgba(239,184,111,.32)}
-  .alert.raid .eyebrow{color:#ffd095}
-  .alert.gift{background:
-      radial-gradient(140% 180% at 0% 0%,rgba(255,255,255,.22),transparent 44%),
-      radial-gradient(100% 140% at 100% 100%,rgba(244,190,105,.30),transparent 48%),
-      linear-gradient(120deg,rgba(61,52,39,.86),rgba(23,25,30,.74));
-    border-color:rgba(244,190,105,.38)}
-  .alert.gift .eyebrow{color:#ffcf86}
-  .alert.superchat{background:
-      radial-gradient(140% 180% at 0% 0%,rgba(255,255,255,.24),transparent 44%),
-      radial-gradient(100% 140% at 100% 100%,rgba(245,198,111,.34),transparent 48%),
-      linear-gradient(120deg,rgba(75,58,34,.90),rgba(25,27,31,.78));
-    border-color:rgba(255,205,119,.48)}
-  .alert.superchat .eyebrow{color:#ffdc9d}
-  .alert.tiktokgift{background:
-      radial-gradient(140% 180% at 0% 0%,rgba(255,255,255,.23),transparent 44%),
-      radial-gradient(100% 140% at 100% 100%,rgba(220,190,255,.24),transparent 48%),
-      linear-gradient(120deg,rgba(55,48,68,.88),rgba(23,25,30,.76));
-    border-color:rgba(220,190,255,.38)}
-  .alert.tiktokgift .eyebrow{color:#e4ceff}
+      radial-gradient(100% 140% at 100% 100%,rgba(var(--accent-rgb),.24),transparent 48%),
+      linear-gradient(120deg,rgba(54,57,64,.84),rgba(23,25,30,.74));
+    border-color:color-mix(in srgb,var(--accent) 38%,transparent)
+  }
   .exit{animation:leave .62s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none}
   .exit:before{animation:glassSweep .52s ease-in forwards}
   @keyframes glassSweep{0%{transform:translateX(-45%);opacity:.85}100%{transform:translateX(55%);opacity:0}}
@@ -139,7 +128,10 @@
     const eventLabel=data.eventLabel|| (platform==='YouTube'?'NEW SUBSCRIBER':'NEW FOLLOWER');
     const message=data.message|| (platform==='YouTube'?'just subscribed':'just followed');
     const card=document.createElement('div');
-    card.className='alert'+(data.event==='raid'?' raid':'')+(data.event==='gift'?' gift':'')+(data.event==='superchat'?' superchat':'')+(data.event==='tiktokgift'?' tiktokgift':'');
+    const platformClass=String(platform).toLowerCase().replace(/[^a-z]/g,'');
+    card.className='alert platform-'+platformClass+(data.event==='raid'?' raid':'')+(data.event==='gift'?' gift':'')+(data.event==='superchat'?' superchat':'')+(data.event==='tiktokgift'?' tiktokgift':'');
+    const rawAmount=data.amountText??data.amountLabel??data.amount;
+    const amount=rawAmount===undefined||rawAmount===null||rawAmount===''?'':String(rawAmount);
     card.innerHTML=`
       <div class="icon"><img src="${logos[platform]||logos.Twitch}" alt="${safe(platform)}" /></div>
       <div class="copy">
@@ -148,7 +140,7 @@
         <div class="message">${safe(message)}</div>
         <div class="platform"><span class="dot"></span>${safe(platform)}</div>
       </div>
-      <div class="meta">NOW</div>`;
+      <div class="meta">${amount?`<span class="amount">${safe(amount)}</span>`:'NOW'}</div>`;
     stack.prepend(card);
     while(stack.children.length>2) stack.lastElementChild.remove();
     const duration=Math.max(1500,Number(data.duration)||5200);
